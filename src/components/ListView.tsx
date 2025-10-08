@@ -10,9 +10,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "./ui/badge";
-import { User } from "lucide-react";
 import { Campaign } from "@/types";
 
 interface ListViewProps {

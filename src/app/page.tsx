@@ -60,15 +60,14 @@ export default function Home() {
         <h1 className="text-4xl font-bold mb-2">Ad Campaign Dashboard</h1>
         <p className="text-muted-foreground">View and manage campaigns</p>
       </header>
-
       {/* Filters and Control */}
-      <div className="flex justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row justify-between items-start">
         {/* Search Input */}
-        <div className="relative flex justify-start items-center w-80">
-          <Search className="ml-3 size-4 text-muted-foreground" />
+        <div className="relative  justify-center items-center w-72 sm:w-100">
+          <Search className="inset-2.5 size-4 text-muted-foreground absolute" />
           <Input
             name="query"
-            className="pl-8 absolute"
+            className="pl-8"
             placeholder="Search by title or ID..."
             onChange={(e) => setSearchQuery(e.target.value)}
           />
