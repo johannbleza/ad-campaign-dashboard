@@ -1,11 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
+import { ArrowDownUp, ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
 import { useState } from "react";
 
 export default function Home() {
   const [listView, setListView] = useState(false);
+  const [sortAsc, setSortAsc] = useState(true);
 
   return (
     <main className="lg:max-w-3/4 p-4 mx-auto mt-8 flex flex-col gap-6">
@@ -41,9 +42,18 @@ export default function Home() {
               </>
             )}
           </Button>
-          <Button variant="outline">
-            <ArrowUpDown />
-            Sort by Title (A-Z)
+          <Button variant="outline" onClick={() => setSortAsc(!sortAsc)}>
+            {sortAsc ? (
+              <>
+                <ArrowUpDown />
+                Sort by Title (A-Z)
+              </>
+            ) : (
+              <>
+                <ArrowDownUp />
+                Sort by Title (Z-A)
+              </>
+            )}
           </Button>
         </div>
       </div>
