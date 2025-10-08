@@ -1,6 +1,7 @@
 "use client";
 
 import GridView from "@/components/GridView";
+import ListView from "@/components/ListView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Campaign } from "@/types";
@@ -112,8 +113,9 @@ export default function Home() {
 
       {/* Campaign List */}
       {!isLoading && filterSortData().length > 0 && (
-        <GridView campaigns={filterSortData()} />
+        <ListView campaigns={filterSortData()} />
       )}
+      {/* <GridView campaigns={filterSortData()} /> */}
     </main>
   );
 }
