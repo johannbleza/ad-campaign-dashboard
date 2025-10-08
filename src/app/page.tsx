@@ -112,10 +112,13 @@ export default function Home() {
       {!isLoading && filterSortData().length == 0 && <h1>No results found</h1>}
 
       {/* Campaign List */}
-      {!isLoading && filterSortData().length > 0 && (
-        <ListView campaigns={filterSortData()} />
-      )}
-      {/* <GridView campaigns={filterSortData()} /> */}
+      {!isLoading &&
+        filterSortData().length > 0 &&
+        (listView ? (
+          <ListView campaigns={filterSortData()} />
+        ) : (
+          <GridView campaigns={filterSortData()} />
+        ))}
     </main>
   );
 }
