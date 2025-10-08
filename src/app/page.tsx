@@ -1,4 +1,5 @@
 "use client";
+import GridView from "@/components/GridView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowDownUp, ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
@@ -57,6 +58,9 @@ export default function Home() {
           </Button>
         </div>
       </div>
+
+      {/* Campaign List */}
+      <GridView />
     </main>
   );
 }
