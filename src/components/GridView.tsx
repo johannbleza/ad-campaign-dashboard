@@ -22,7 +22,7 @@ const GridView = ({ campaigns }: GridViewProps) => {
                 User {item.userId}
               </div>
             </div>
-            <CardTitle className="truncate">{item.title}</CardTitle>
+            <CardTitle className="h-6 truncate">{item.title}</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
             <p>{item.body}</p>

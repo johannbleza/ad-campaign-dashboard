@@ -111,6 +111,13 @@ export default function Home() {
       {!isLoading && filterSortData().length == 0 && <h1>No results found</h1>}
 
       {/* Campaign List */}
+      {!isLoading && filterSortData().length > 0 && (
+        <h1 className="font-medium text-xl">
+          {searchQuery.length != 0 ? "Filtered" : "All"} Campaigns (
+          {filterSortData().length})
+        </h1>
+      )}
+
       {!isLoading &&
         filterSortData().length > 0 &&
         (listView ? (
