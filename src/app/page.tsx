@@ -3,34 +3,37 @@
 import GridView from "@/components/GridView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Posts } from "@/types";
+import { Campaign } from "@/types";
 import { ArrowDownUp, ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [isLoading, setIsLoading] = useState(true);
   const [listView, setListView] = useState(false);
   const [sortAsc, setSortAsc] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [data, setData] = useState<Posts[]>([]);
+  const [data, setData] = useState<Campaign[]>([]);
+
+  const fetchData = async () => {
+    try {
+      const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts",
+      );
+      const parsedResponse = await response.json();
+      setData(parsedResponse);
+      setIsLoading(false);
+    } catch (error) {
+      console.error(error);
+      setIsLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts",
-        );
-        const parsedResponse = await response.json();
-        setData(parsedResponse);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
     fetchData();
   }, []);
 
   // Handle sorting of data
-  const filterSortData = (data: Posts[]) => {
+  const filterSortData = () => {
     // Search query
     const query = searchQuery.toLowerCase();
     const filtered = data.filter(
@@ -54,7 +57,7 @@ export default function Home() {
       {/* Header Title */}
       <header>
         <h1 className="text-4xl font-bold mb-2">Ad Campaign Dashboard</h1>
-        <p className="text-muted-foreground">Monitor and manage campaigns</p>
+        <p className="text-muted-foreground">View and manage campaigns</p>
       </header>
 
       {/* Filters and Control */}
@@ -63,6 +66,7 @@ export default function Home() {
         <div className="relative flex justify-start items-center w-80">
           <Search className="ml-3 size-4 text-muted-foreground" />
           <Input
+            name="query"
             className="pl-8 absolute"
             placeholder="Search by title or ID..."
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -100,8 +104,16 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Loading State */}
+      {isLoading && <h1>Loading Campaigns...</h1>}
+
+      {/* No results */}
+      {!isLoading && filterSortData().length == 0 && <h1>No results found</h1>}
+
       {/* Campaign List */}
-      <GridView data={filterSortData(data)} />
+      {!isLoading && filterSortData().length > 0 && (
+        <GridView campaigns={filterSortData()} />
+      )}
     </main>
   );
 }

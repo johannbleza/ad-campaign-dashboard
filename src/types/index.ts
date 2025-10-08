@@ -1,4 +1,4 @@
-export interface Posts {
+export interface Campaign {
   id: number;
   userId: number;
   title: string;
