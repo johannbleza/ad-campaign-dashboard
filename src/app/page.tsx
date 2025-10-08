@@ -1,3 +1,52 @@
+"use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
+import { useState } from "react";
+
 export default function Home() {
-  return <main></main>;
+  const [listView, setListView] = useState(false);
+
+  return (
+    <main className="lg:max-w-3/4 p-4 mx-auto mt-8 flex flex-col gap-6">
+      {/* Header Title */}
+      <header>
+        <h1 className="text-4xl font-bold mb-2">Ad Campaign Dashboard</h1>
+        <p className="text-muted-foreground">Monitor and manage campaigns</p>
+      </header>
+
+      {/* Filters and Control */}
+      <div className="flex justify-between">
+        {/* Search Input */}
+        <div className="relative flex justify-start items-center w-80">
+          <Search className="ml-3 size-4 text-muted-foreground" />
+          <Input
+            className="pl-8 absolute"
+            placeholder="Search by title or ID..."
+          />
+        </div>
+
+        {/* Sort Buttons */}
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setListView(!listView)}>
+            {listView ? (
+              <>
+                <List />
+                List View
+              </>
+            ) : (
+              <>
+                <Grid2x2 />
+                Grid View
+              </>
+            )}
+          </Button>
+          <Button variant="outline">
+            <ArrowUpDown />
+            Sort by Title (A-Z)
+          </Button>
+        </div>
+      </div>
+    </main>
+  );
 }
