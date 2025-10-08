@@ -3,11 +3,28 @@ import GridView from "@/components/GridView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowDownUp, ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Home() {
   const [listView, setListView] = useState(false);
   const [sortAsc, setSortAsc] = useState(true);
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    const fetcData = async () => {
+      try {
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts",
+        );
+        const parsedResponse = await response.json();
+        setData(parsedResponse);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetcData();
+  }, []);
 
   return (
     <main className="lg:max-w-3/4 p-4 mx-auto mt-8 flex flex-col gap-6">
@@ -60,7 +77,7 @@ export default function Home() {
       </div>
 
       {/* Campaign List */}
-      <GridView />
+      <GridView data={data} />
     </main>
   );
 }

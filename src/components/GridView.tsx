@@ -7,23 +7,23 @@ interface GridViewProps {
   data: Posts[];
 }
 
-const GridView = ({ data = [] }: GridViewProps) => {
+const GridView = ({ data }: GridViewProps) => {
   return (
-    <div className="grid grid-cols-3 gap-3">
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
       {data.map((item, index) => (
         <Card id={index.toString()}>
           <CardHeader>
-            <div className="flex justify-between text-xs mb-4">
-              <Badge>ID:58</Badge>
+            <div className="flex justify-between text-xs mb-2">
+              <Badge>ID: {item.id}</Badge>
               <div className="flex gap-1 items-center text-muted-foreground">
                 <User className="size-4" />
-                User 1
+                User {item.userId}
               </div>
             </div>
-            <CardTitle>Card Title</CardTitle>
+            <CardTitle className="truncate">{item.title}</CardTitle>
           </CardHeader>
-          <CardContent className="text-foreground">
-            <p>some description</p>
+          <CardContent className="text-sm text-muted-foreground">
+            <p>{item.body}</p>
           </CardContent>
         </Card>
       ))}
