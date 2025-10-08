@@ -1,17 +1,20 @@
 "use client";
+
 import GridView from "@/components/GridView";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Posts } from "@/types";
 import { ArrowDownUp, ArrowUpDown, Grid2x2, List, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Home() {
   const [listView, setListView] = useState(false);
   const [sortAsc, setSortAsc] = useState(true);
-  const [data, setData] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [data, setData] = useState<Posts[]>([]);
 
   useEffect(() => {
-    const fetcData = async () => {
+    const fetchData = async () => {
       try {
         const response = await fetch(
           "https://jsonplaceholder.typicode.com/posts",
@@ -23,8 +26,28 @@ export default function Home() {
       }
     };
 
-    fetcData();
+    fetchData();
   }, []);
+
+  // Handle sorting of data
+  const filterSortData = (data: Posts[]) => {
+    // Search query
+    const query = searchQuery.toLowerCase();
+    const filtered = data.filter(
+      (item) =>
+        item.title.toLowerCase().includes(query) ||
+        item.id.toString().includes(query),
+    );
+
+    // Toggle sort by title
+    filtered.sort((a, b) => {
+      return sortAsc
+        ? a.title.localeCompare(b.title)
+        : b.title.localeCompare(a.title);
+    });
+
+    return filtered;
+  };
 
   return (
     <main className="lg:max-w-3/4 p-4 mx-auto mt-8 flex flex-col gap-6">
@@ -42,6 +65,7 @@ export default function Home() {
           <Input
             className="pl-8 absolute"
             placeholder="Search by title or ID..."
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
 
@@ -77,7 +101,7 @@ export default function Home() {
       </div>
 
       {/* Campaign List */}
-      <GridView data={data} />
+      <GridView data={filterSortData(data)} />
     </main>
   );
 }
